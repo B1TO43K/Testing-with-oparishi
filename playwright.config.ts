@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './testing/tests',
-  testMatch: /lab[34]\.spec\.ts$/,
-  timeout: 120000, workers: 1, expect: { timeout: 10000 },
+  testMatch: /(homepage|login|search|navigation|footer|repository|accessibility)\.spec\.ts$/,
+  timeout: 120000, workers: 2, expect: { timeout: 10000 },
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: {
     ...devices['Desktop Chrome'], baseURL: 'https://github.com', locale: 'en-US',
@@ -11,5 +11,3 @@ export default defineConfig({
   },
   projects: [{name:'chromium'}]
 });
-
-
